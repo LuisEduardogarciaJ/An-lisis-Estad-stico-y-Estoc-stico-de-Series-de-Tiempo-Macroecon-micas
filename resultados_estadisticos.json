@@ -1,0 +1,270 @@
+{
+  "adf": {
+    "Inflación mensual": {
+      "estadistico": -7.3851,
+      "p_valor": 0.005,
+      "lags_opt": 1,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Estacionaria (rechaza H₀)"
+    },
+    "Tipo cambio MXN/USD": {
+      "estadistico": -2.438,
+      "p_valor": 0.2,
+      "lags_opt": 0,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Raíz unitaria (no rechaza H₀)"
+    },
+    "Ret. log tipo cambio": {
+      "estadistico": -12.2963,
+      "p_valor": 0.005,
+      "lags_opt": 0,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Estacionaria (rechaza H₀)"
+    },
+    "Tasa de interés": {
+      "estadistico": -2.5649,
+      "p_valor": 0.2,
+      "lags_opt": 0,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Raíz unitaria (no rechaza H₀)"
+    },
+    "Ventas": {
+      "estadistico": -2.8216,
+      "p_valor": 0.2,
+      "lags_opt": 12,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Raíz unitaria (no rechaza H₀)"
+    },
+    "ΔPIB trimestral": {
+      "estadistico": -1.6766,
+      "p_valor": 0.2,
+      "lags_opt": 8,
+      "cv_1pct": -3.96,
+      "cv_5pct": -3.41,
+      "cv_10pct": -3.13,
+      "conclusion": "Raíz unitaria (no rechaza H₀)"
+    }
+  },
+  "arima_inflacion": {
+    "phi": [
+      0.5059,
+      -0.2137
+    ],
+    "theta": [
+      0.143
+    ],
+    "mu": 0.602529,
+    "sigma2": 0.02960452,
+    "aic": -73.834,
+    "pronostico_12m": [
+      0.8656,
+      0.8252,
+      0.835,
+      0.8486,
+      0.8534,
+      0.8529,
+      0.8516,
+      0.8511,
+      0.8511,
+      0.8512,
+      0.8513,
+      0.8513
+    ],
+    "ci_lower": [
+      0.5283,
+      0.4232,
+      0.4311,
+      0.4438,
+      0.448,
+      0.4475,
+      0.4462,
+      0.4457,
+      0.4457,
+      0.4458,
+      0.4458,
+      0.4458
+    ],
+    "ci_upper": [
+      1.2028,
+      1.2272,
+      1.2389,
+      1.2534,
+      1.2588,
+      1.2583,
+      1.2571,
+      1.2565,
+      1.2565,
+      1.2566,
+      1.2567,
+      1.2567
+    ],
+    "modelos_comparados": {
+      "ARIMA(1,0,0)": {
+        "aic": -67.803,
+        "bic": -59.44
+      },
+      "ARIMA(2,0,0)": {
+        "aic": -75.614,
+        "bic": -64.464
+      },
+      "ARIMA(2,0,1)": {
+        "aic": -73.834,
+        "bic": -59.897
+      },
+      "ARIMA(1,0,1)": {
+        "aic": -73.825,
+        "bic": -62.675
+      },
+      "ARIMA(0,0,1)": {
+        "aic": -72.465,
+        "bic": -64.102
+      }
+    }
+  },
+  "arima_ventas": {
+    "phi": [
+      -0.4205
+    ],
+    "sigma2": 119.8368,
+    "aic": 912.257,
+    "pronostico_12m": [
+      144.1947,
+      148.2851,
+      147.1882,
+      148.2727,
+      148.4398,
+      148.9927,
+      149.3834,
+      149.8423,
+      150.2725,
+      150.7148,
+      151.152,
+      151.5913
+    ],
+    "ci_lower": [
+      122.7386,
+      125.0091,
+      123.6051,
+      124.6356,
+      124.7933,
+      125.3445,
+      125.7349,
+      126.1937,
+      126.6239,
+      127.0662,
+      127.5034,
+      127.9427
+    ],
+    "ci_upper": [
+      165.6508,
+      171.561,
+      170.7714,
+      171.9097,
+      172.0864,
+      172.6409,
+      173.0319,
+      173.4909,
+      173.9211,
+      174.3634,
+      174.8006,
+      175.2399
+    ]
+  },
+  "garch_tc": {
+    "omega": 3.234e-05,
+    "alpha": 0.365,
+    "beta": 0.5618,
+    "alpha_beta": 0.9268,
+    "vol_incondicional_pct": 2.1019,
+    "aic": -650.833,
+    "vol_pronostico_12m": [
+      1.1951,
+      1.2834,
+      1.3601,
+      1.4275,
+      1.4873,
+      1.5406,
+      1.5885,
+      1.6315,
+      1.6705,
+      1.7058,
+      1.7378,
+      1.767
+    ]
+  },
+  "regresion": {
+    "variables": [
+      "const",
+      "inf_lag1",
+      "ret_log_tc",
+      "tasa_mex"
+    ],
+    "beta": [
+      0.375544,
+      0.474151,
+      -0.86586,
+      0.016407
+    ],
+    "se": [
+      0.076459,
+      0.080091,
+      0.985602,
+      0.010653
+    ],
+    "t_stats": [
+      4.9117,
+      5.9201,
+      -0.8785,
+      1.5402
+    ],
+    "p_vals": [
+      0.0,
+      0.0,
+      0.3815,
+      0.1263
+    ],
+    "r2": 0.274,
+    "r2_adj": 0.255,
+    "f_stat": 14.4653,
+    "p_f": 0.0,
+    "durbin_watson": 1.7008,
+    "white": {
+      "estadistico": 1.4552,
+      "p_valor": 0.9624,
+      "conclusion": "Homocedastica"
+    },
+    "jarque_bera": {
+      "estadistico": 1.1175,
+      "p_valor": 0.5719,
+      "sesgo": 0.0273,
+      "curtosis": 2.5284,
+      "conclusion": "Normal"
+    }
+  },
+  "bootstrap": {
+    "inflacion_anual": {
+      "media": 10.65882,
+      "se_boot": 0.090689,
+      "ci_lower": 10.480969,
+      "ci_upper": 10.833754,
+      "B": 2000
+    },
+    "retorno_tc": {
+      "media": -0.001116,
+      "se_boot": 0.001485,
+      "ci_lower": -0.004019,
+      "ci_upper": 0.001722,
+      "B": 2000
+    }
+  }
+}
